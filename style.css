@@ -1568,3 +1568,23 @@ nav .nav-submenu a:hover {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 }
+
+.product-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0 20px;
+}
+
+.product-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.product-options input[type="radio"] {
+  width: auto;
+  margin: 0;
+}

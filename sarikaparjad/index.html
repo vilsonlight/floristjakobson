@@ -285,14 +285,32 @@
         <label for="email">3. Tellija e-mail</label>
         <input type="email" id="email" name="email" required />
 
-        <label for="product">4. Toode</label>
-        <input
-          type="text"
-          id="product"
-          name="toode"
-          value="Sarikapärg Ø80 cm – 65 €"
-          readonly
-        />
+        <label>4. Toode</label>
+
+        <div class="product-options">
+          <label for="product">
+            <input
+              type="radio"
+              id="product"
+              name="toode"
+              value="Sarikapärg Ø80 cm – 65 €"
+              checked
+              required
+            />
+            Sarikapärg Ø80 cm – 65 €
+          </label>
+
+          <label for="product100">
+            <input
+              type="radio"
+              id="product100"
+              name="toode"
+              value="Sarikapärg Ø100 cm – 100 €"
+            />
+            Sarikapärg Ø100 cm – 100 €
+          </label>
+        </div>
+
         <label for="address">7. Tarneaadress</label>
         <textarea
           id="address"
@@ -542,6 +560,39 @@
 
           aadressiValikud.appendChild(valik);
         });
+      });
+    </script>
+
+    <script>
+      const form = document.querySelector("#orderForm form");
+      const formMessage = document.getElementById("formMessage");
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+              Accept: "application/json",
+            },
+          });
+
+          if (response.ok) {
+            form.reset();
+            formMessage.style.display = "block";
+          } else {
+            alert("Tellimuse saatmine ebaõnnestus. Palun proovi uuesti.");
+          }
+        } catch (error) {
+          alert("Ühenduse viga. Palun proovi uuesti.");
+        } finally {
+          submitButton.disabled = false;
+        }
       });
     </script>
   </body>
