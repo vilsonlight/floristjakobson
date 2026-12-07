@@ -116,13 +116,37 @@
       <button class="menu-toggle" type="button" aria-label="Menüü">☰</button>
 
       <ul class="nav-menu">
-        <li><a href="/matuseparjad/">Matusepärjad</a></li>
-        <li>
-          <a href="/matuseparjad-kuuseokstega/">Matusepärjad kuuseokstega </a>
+        <li class="nav-dropdown">
+          <a href="/matuseparjad/">Matusepärjad</a>
+
+          <button
+            class="submenu-toggle"
+            type="button"
+            aria-label="Ava matusepärgade kategooriad"
+            aria-expanded="false"
+          >
+            ⌄
+          </button>
+
+          <ul class="nav-submenu">
+            <li>
+              <a href="/matuseparjad-kuuseokstega/">
+                Matusepärjad kuuseokstega
+              </a>
+            </li>
+
+            <li>
+              <a href="/matuseparjad-taislilledest/">
+                Täislilledest matusepärjad
+              </a>
+            </li>
+          </ul>
         </li>
+
         <li><a href="/leinakimbud/">Leinakimbud</a></li>
         <li><a href="/sarikaparjad/">Sarikapärjad</a></li>
         <li><a href="/lein-ja-lootus/">Lein ja lootus</a></li>
+        <li><a href="/blogi/" aria-current="page">Blogi</a></li>
       </ul>
     </nav>
 
@@ -353,10 +377,10 @@
 
         <div class="product-box">
           <img
-            src="/images/Matuseparjad-Tallinnas-FooLoo.webp"
+            src="/images/Foo-Loo.webp"
             alt="Eksklusiivne täislilledest matusepärg"
-            width="480"
-            height="720"
+            width="800"
+            height="1200"
             loading="lazy"
             decoding="async"
           />
