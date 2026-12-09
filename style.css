@@ -437,8 +437,8 @@ section {
   margin-top: 12px;
   padding: 0.75em 1.25em;
 
-  color: black;
-  background-color: rgba(255, 255, 255, 0.6);
+  color: white;
+  background-color: black;
 
   text-decoration: none;
   font-weight: 700;
@@ -1655,4 +1655,14 @@ nav .nav-submenu a:hover {
   .project-slider {
     border-radius: 20px;
   }
+}
+
+/* SARIKAPÄRGADE TELLIMISNUPP GALERII ALL */
+
+.sarikaparg-cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  padding: 20px 0 30px;
 }
