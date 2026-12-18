@@ -29,6 +29,7 @@
     <title>Matusepärjad täislilledest Tallinnas | Florist Jakobson</title>
 
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/css/order-feedback.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -634,10 +635,7 @@
 
         <button type="submit">Saada tellimus</button>
 
-        <p id="formMessage" class="success-message">
-          ✔ Tere! Oleme teie tellimuse kätte saanud. Võtame teiega ühendust 1,5
-          tunni jooksul, et tellimus kinnitada.
-        </p>
+        <div id="orderFeedbackContainer"></div>
       </form>
     </section>
 
@@ -835,51 +833,6 @@
     </script>
 
     <script>
-      const form = document.querySelector("#orderForm form");
-      const message = document.getElementById("formMessage");
-
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        message.style.display = "none";
-
-        const formData = new FormData(form);
-
-        try {
-          const response = await fetch(form.action, {
-            method: form.method,
-            body: formData,
-            headers: {
-              Accept: "application/json",
-            },
-          });
-
-          if (response.ok) {
-            message.textContent =
-              "✔ Tere! Oleme teie tellimuse kätte saanud. Võtame teiega ühendust 1,5 tunni jooksul, et tellimus kinnitada.";
-
-            message.style.color = "#1a7f37";
-            message.style.display = "block";
-
-            form.reset();
-
-            message.scrollIntoView({ behavior: "smooth" });
-          } else {
-            throw new Error("Server error");
-          }
-        } catch (error) {
-          message.textContent =
-            "❌ Vabandame, tellimuse saatmisel tekkis viga. Palun helistage meile.";
-
-          message.style.color = "red";
-          message.style.display = "block";
-
-          message.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    </script>
-
-    <script>
       document.addEventListener("DOMContentLoaded", function () {
         const menuToggle = document.querySelector(".menu-toggle");
         const navMenu = document.querySelector(".nav-menu");
@@ -1024,11 +977,16 @@
       suurus.addEventListener("change", uuendaTellimuseKokkuvotet);
       lindiTekst.addEventListener("input", uuendaTellimuseKokkuvotet);
 
-      form.addEventListener("reset", () => {
-        setTimeout(uuendaTellimuseKokkuvotet, 0);
-      });
-
       uuendaTellimuseKokkuvotet();
+    </script>
+
+    <script src="/js/order-submit.js"></script>
+
+    <script>
+      initOrderForm({
+        beforeSubmit: uuendaTellimuseKokkuvotet,
+        afterReset: uuendaTellimuseKokkuvotet,
+      });
     </script>
   </body>
 </html>
