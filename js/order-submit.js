@@ -1,5 +1,8 @@
 // Ühine tellimuse saatmine — lehe hinnaloogika jääb lehele.
-function initOrderForm({ beforeSubmit = () => {}, afterReset = () => {} } = {}) {
+function initOrderForm({
+  beforeSubmit = () => {},
+  afterReset = () => {},
+} = {}) {
   const form = document.querySelector("#orderForm form");
   const container = document.getElementById("orderFeedbackContainer");
   if (!form || !container || form.dataset.orderSubmitReady === "true") return;
@@ -13,7 +16,10 @@ function initOrderForm({ beforeSubmit = () => {}, afterReset = () => {} } = {}) 
   // Üks ja sama HTML-fail kõigi lehtede jaoks.
   const feedbackController = new AbortController();
   const feedbackTimer = setTimeout(() => feedbackController.abort(), 8000);
-  const feedbackReady = fetch("/components/order-feedback.html", { signal: feedbackController.signal })
+
+  const feedbackReady = fetch("/components/order-feedback.txt", {
+    signal: feedbackController.signal,
+  })
     .then((response) => {
       if (!response.ok) throw new Error("Tänukaarti ei saanud laadida");
       return response.text();
@@ -52,16 +58,18 @@ function initOrderForm({ beforeSubmit = () => {}, afterReset = () => {} } = {}) 
       failure.hidden = state !== "error";
       errorText.textContent = text;
     } else {
-      message.textContent = state === "success"
-        ? "Teie tellimus on edastatud. Võtame Teiega tööajal ühendust 1,5 tunni jooksul."
-        : text + " Palume võtta meiega ühendust.";
+      message.textContent =
+        state === "success"
+          ? "Teie tellimus on edastatud. Võtame Teiega tööajal ühendust 1,5 tunni jooksul."
+          : text + " Palume võtta meiega ühendust.";
     }
 
     message.hidden = false;
     message.focus({ preventScroll: true });
     message.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant" : "smooth",
+        ? "instant"
+        : "smooth",
       block: "start",
     });
   }
@@ -80,7 +88,8 @@ function initOrderForm({ beforeSubmit = () => {}, afterReset = () => {} } = {}) 
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 30000);
-      let failureText = "Hetkel ei saanud me tellimuse edukat edastamist kinnitada.";
+      let failureText =
+        "Hetkel ei saanud me tellimuse edukat edastamist kinnitada.";
 
       try {
         beforeSubmit();
