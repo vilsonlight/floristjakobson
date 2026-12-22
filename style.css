@@ -1528,14 +1528,20 @@ nav .nav-submenu a:hover {
 
 @media (max-width: 700px) {
   .nav-menu .nav-dropdown > a {
-    display: inline-block;
-    width: auto;
+    display: block;
+    width: 100%;
+  }
+
+  .nav-dropdown > .submenu-toggle {
+    display: none;
   }
 
   nav .nav-submenu {
+    display: flex;
     position: static;
     width: 100%;
     min-width: 0;
+    padding: 0;
     box-shadow: none;
     background: #f5f5f5;
   }
