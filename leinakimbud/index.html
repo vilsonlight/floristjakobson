@@ -119,52 +119,7 @@
   </head>
 
   <body>
-    <nav>
-      <a href="/" class="logo-link">
-        <img
-          src="/images/floristjakobson-logo30.webp"
-          alt="Florist Jakobson logo"
-          width="130"
-          height="90"
-        />
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Menüü">☰</button>
-
-      <ul class="nav-menu">
-        <li class="nav-dropdown">
-          <a href="/matuseparjad/">Matusepärjad</a>
-
-          <button
-            class="submenu-toggle"
-            type="button"
-            aria-label="Ava matusepärgade kategooriad"
-            aria-expanded="false"
-          >
-            ⌄
-          </button>
-
-          <ul class="nav-submenu">
-            <li>
-              <a href="/matuseparjad-kuuseokstega/">
-                Matusepärjad kuuseokstega
-              </a>
-            </li>
-
-            <li>
-              <a href="/matuseparjad-taislilledest/">
-                Täislilledest matusepärjad
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li><a href="/leinakimbud/">Leinakimbud</a></li>
-        <li><a href="/sarikaparjad/">Sarikapärjad</a></li>
-        <li><a href="/lein-ja-lootus/">Lein ja lootus</a></li>
-        <li><a href="/blogi/" aria-current="page">Blogi</a></li>
-      </ul>
-    </nav>
+    <nav></nav>
 
     <header class="hero-header video-header">
       <div class="big-slider">
@@ -1071,16 +1026,6 @@
     </script>
 
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navMenu = document.querySelector(".nav-menu");
-
-        menuToggle.addEventListener("click", function () {
-          navMenu.classList.toggle("active");
-        });
-      });
-    </script>
-    <script>
       const aadressInput = document.getElementById("address");
 
       const aadressiValikud = document.getElementById("aadressiValikud");
@@ -1146,6 +1091,7 @@
         });
       });
     </script>
+    <script src="/js/nav.js"></script>
     <script src="/js/footer.js"></script>
   </body>
 </html>
