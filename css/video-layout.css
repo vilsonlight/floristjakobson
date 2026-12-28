@@ -1,0 +1,72 @@
+/* ÜHINE VIDEO KONTEINER */
+
+.video-layout {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ARVUTIVAADE */
+
+.video-layout > .hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-layout > .video-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* MOBIILIVAADE */
+
+@media (max-width: 768px) {
+  .video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -1em;
+    background: #222;
+  }
+
+  .video-layout > .hero-video {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100svh;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .video-layout > .video-header {
+    grid-area: 1 / 1;
+    height: 48svh;
+    min-height: 280px;
+    aspect-ratio: auto;
+    background: transparent;
+  }
+
+  .video-layout > .seo-section {
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 20px 20px 40px;
+    background: transparent;
+  }
+
+  .video-layout .seo-container {
+    flex-direction: column;
+  }
+
+  .video-layout .seo-box {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.83);
+  }
+}
