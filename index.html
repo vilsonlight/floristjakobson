@@ -31,6 +31,7 @@
     <meta name="robots" content="index, follow" />
 
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/css/video-layout.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,39 +145,48 @@
   <body>
     <nav></nav>
 
-    <header class="uul-video-hero">
-      <video
-        class="uul-video-hero__video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="/images/floristjakobson-hero.webp"
-      >
-        <source src="/images/floristjakobson-video-2.mp4" type="video/mp4" />
+    <div class="video-layout">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="/images/work.mp4" type="video/mp4" />
       </video>
 
-      <div class="uul-video-hero__overlay"></div>
+      <header class="hero-header video-header">
+        <div class="big-hero-text">
+          <h1>Matusepärjad ja leinakimbud Tallinnas ja Harjumaal</h1>
+        </div>
+      </header>
 
-      <div class="uul-video-hero__content">
-        <h1>Matusepärjad Tallinnas ja Harjumaal</h1>
-        <p class="handwritten-text">
-          Väärikas floristika alates 1995. aastast.
-        </p>
-      </div>
-    </header>
+      <section class="seo-section">
+        <div class="seo-container">
+          <div class="seo-box">
+            <h2>Spetsialiseerunud leinatöödele alates 1995</h2>
+            <p>
+              Florist Jakobson on spetsialiseerunud leinatöödele ja
+              matusefloristikale. Iga pärg valmib läbimõeldult ning lähtuvalt
+              tseremoonia iseloomust ja tellija soovidest.
+            </p>
+          </div>
 
-    <section class="intro-section">
-      <div class="intro-container">
-        <p>
-          Florist Jakobson valmistab matusepärgi, leinakimpe ja leinaseadeid
-          Tallinnas ning Harjumaal. Oleme spetsialiseerunud leinatöödele alates
-          1995. aastast, keskendudes väärikale kujundusele ja läbimõeldud
-          detailidele.
-        </p>
-      </div>
-    </section>
+          <div class="seo-box">
+            <h2>Ettevõtte enda kuller</h2>
+            <p>
+              Toome matusepärjad kokkulepitud ajaks Tallinnas ja Harjumaal
+              kohale meie enda kulleriga. Alates kahest tootest on
+              kohaletoimetamine tasuta, mis sobib hästi ühiste tellimuste puhul.
+            </p>
+          </div>
+
+          <div class="seo-box">
+            <h2>Paindlik tellimine ja suhtlus</h2>
+            <p>
+              Soovi korral saad tasuda kauba kättesaamisel ning erisoovide
+              korral toimub suhtlus otse floristiga. Leiame võimalusel sobiva
+              lahenduse ka värvide, lillede ja stiili osas.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section class="reviews-section">
       <div class="reviews-slider">
